@@ -1,0 +1,116 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест сканера QR</title>
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <style>
+        body {
+            font-family: sans-serif;
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #0a0a1a;
+            color: white;
+        }
+        button {
+            background: #4a3a7a;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+        }
+        button:hover {
+            background: #6a4a9a;
+        }
+        #reader {
+            width: 100%;
+            max-width: 500px;
+            margin: 20px 0;
+        }
+        #result {
+            background: #1a1a3a;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            word-break: break-all;
+        }
+        .success {
+            color: #5effbc;
+        }
+        .error {
+            color: #ff7b7b;
+        }
+    </style>
+</head>
+<body>
+    <h2>🔍 Тест сканера QR-кода</h2>
+    <p>Нажмите «Запустить камеру» и наведите на QR-код</p>
+    
+    <div id="reader"></div>
+    
+    <button id="startBtn">▶ Запустить камеру</button>
+    <button id="stopBtn" disabled>⏹ Остановить</button>
+    
+    <div id="result">
+        📋 Результат появится здесь
+    </div>
+
+    <script>
+        let scanner = null;
+        let active = false;
+        
+        const startBtn = document.getElementById('startBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const resultDiv = document.getElementById('result');
+        
+        async function startScanner() {
+            const reader = document.getElementById('reader');
+            reader.innerHTML = '';
+            
+            try {
+                scanner = new Html5Qrcode('reader');
+                
+                await scanner.start(
+                    { facingMode: 'environment' },
+                    { fps: 10, qrbox: { width: 250, height: 250 } },
+                    (qrCode) => {
+                        resultDiv.innerHTML = `<span class="success">✅ QR найден:</span><br>${qrCode}`;
+                        console.log('QR:', qrCode);
+                        stopScanner();
+                    },
+                    (error) => {
+                        console.debug('Сканирование...', error);
+                    }
+                );
+                
+                active = true;
+                startBtn.disabled = true;
+                stopBtn.disabled = false;
+                resultDiv.innerHTML = '<span class="success">🔍 Сканер запущен. Наведите на QR-код.</span>';
+                
+            } catch (err) {
+                console.error(err);
+                resultDiv.innerHTML = `<span class="error">❌ Ошибка: ${err.message}</span>`;
+            }
+        }
+        
+        async function stopScanner() {
+            if (scanner && active) {
+                await scanner.stop();
+                active = false;
+                startBtn.disabled = false;
+                stopBtn.disabled = true;
+                resultDiv.innerHTML = '📋 Сканер остановлен.';
+            }
+        }
+        
+        startBtn.onclick = startScanner;
+        stopBtn.onclick = stopScanner;
+    </script>
+</body>
+</html>

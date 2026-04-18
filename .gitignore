@@ -1,0 +1,5 @@
+echo node_modules/ > .gitignore
+echo backend/database/*.db >> .gitignore
+echo backend/server.log >> .gitignore
+echo *.log >> .gitignore
+echo .DS_Store >> .gitignore

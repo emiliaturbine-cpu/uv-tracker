@@ -1,0 +1,148 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>UV-Tracker — найди свою вещь</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔦</text></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="icon.css">
+</head>
+<body>
+    <div class="container mx-auto px-4 py-6 max-w-2xl">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <div class="flex justify-center mb-2">
+                <svg class="uv-icon" viewBox="0 0 220 120">
+                    <g id="head">
+                        <path id="leftEye" class="donut-eye" d="M42 35 V63 Q42 83 62 83 Q82 83 82 63 V35" />
+                        <path id="rightEye" class="donut-eye" d="M42 35 V63 Q42 83 62 83 Q82 83 82 63 V35" />
+                        <line id="lineLeft" x1="42" y1="49" x2="82" y2="49" />
+                        <line id="lineRight" x1="138" y1="49" x2="178" y2="49" />
+                        <line class="diamond-eye" x1="135" y1="25" x2="160" y2="83" />
+                        <line class="diamond-eye" x1="185" y1="25" x2="160" y2="83" />
+                        <line class="diamond-eye" x1="135" y1="75" x2="160" y2="20" />
+                        <line class="diamond-eye" x1="185" y1="75" x2="160" y2="20" />
+                    </g>
+                    <path d="M85 80 Q110 92 135 80" class="smile" />
+                </svg>
+            </div>
+            <h1 class="text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                UV-Tracker
+            </h1>
+            <p class="text-gray-600 mt-1 text-sm">Маркируй вещи UV-меткой и никогда не теряй</p>
+        </div>
+
+        <!-- Tabs (только две вкладки) -->
+        <div class="flex gap-1 mb-6 border-b border-gray-200 bg-white rounded-t-lg p-1">
+            <button id="tabAdd" class="tab-btn flex-1 py-3 px-2 font-semibold text-blue-600 border-b-2 border-blue-600 transition">
+                ➕ Добавить
+            </button>
+            <button id="tabList" class="tab-btn flex-1 py-3 px-2 font-semibold text-gray-600 transition">
+                📋 Мои вещи
+            </button>
+        </div>
+
+        <!-- Панель 1: Добавление -->
+        <div id="panelAdd" class="panel">
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <h2 class="text-xl font-bold mb-4">➕ Новая вещь</h2>
+                <input type="text" id="itemName" placeholder="Например: Ключи, Телефон, Пульт"
+                       class="w-full p-3 border border-gray-300 rounded-lg mb-4 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <button id="saveItemBtn" class="w-full bg-gradient-to-r from-blue-600 to-blue-700 text-white py-3 rounded-lg font-semibold shadow-md hover:shadow-lg transition">
+                    ✨ Сохранить вещь
+                </button>
+                <div id="qrResult" class="mt-6 hidden">
+                    <div class="border-t pt-4">
+                        <p class="text-green-600 font-semibold mb-3 text-center">✅ Вещь добавлена! QR-код:</p>
+                        <div id="qrcode" class="flex justify-center"></div>
+                        <p class="text-sm text-gray-500 mt-3 text-center">
+                            💡 Сохраните этот QR-код на вещь
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Панель 2: Список вещей -->
+        <div id="panelList" class="panel hidden">
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <h2 class="text-xl font-bold mb-4">📋 Мои вещи</h2>
+                <div id="itemsList" class="space-y-3 max-h-96 overflow-y-auto">
+                    <p class="text-gray-500 text-center py-8">Загрузка...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ручной поиск (отдельный блок под вкладками) -->
+        <div class="mt-6 bg-white rounded-xl shadow-lg p-6">
+            <details>
+                <summary class="text-sm text-gray-600 cursor-pointer font-semibold">🔍 Поиск по QR-коду вручную</summary>
+                <div class="mt-3">
+                    <input type="text" id="manualQrInput" placeholder="Введите QR-код"
+                           class="w-full p-2 border border-gray-300 rounded-lg mb-2">
+                    <button id="manualSearchBtn" class="w-full bg-purple-600 text-white py-2 rounded-lg text-sm">
+                        🔎 Найти
+                    </button>
+                    <div id="manualSearchResult" class="mt-3"></div>
+                </div>
+            </details>
+        </div>
+    </div>
+
+    <!-- Модальное окно для UV-метки -->
+    <div id="uvModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 modal-overlay">
+        <div class="bg-white rounded-xl p-6 max-w-md w-full mx-4 shadow-2xl">
+            <h3 class="text-xl font-bold mb-4 text-center">🔦 UV-метка</h3>
+            <div class="text-center mb-4">
+                <div id="uvCodeDisplay" class="text-3xl font-mono font-bold tracking-wider bg-gray-100 py-3 px-6 rounded-lg inline-block mx-auto">
+                    ----
+                </div>
+            </div>
+            <p class="text-center text-gray-600 text-sm mb-6">
+                Нанесите указанную метку на вещь<br>
+                <span class="text-xs text-gray-400">(латинские буквы и цифры)</span>
+            </p>
+            <div class="flex flex-col gap-3">
+                <button id="uvConfirmBtn" class="bg-green-600 text-white py-2.5 rounded-lg font-semibold hover:bg-green-700 transition">
+                    ✅ Сохранить эту метку для вещи
+                </button>
+                <button id="uvRegenerateBtn" class="bg-blue-600 text-white py-2.5 rounded-lg font-semibold hover:bg-blue-700 transition">
+                    🔄 Сгенерировать новую метку
+                </button>
+                <button id="uvCancelBtn" class="bg-gray-300 text-gray-700 py-2.5 rounded-lg font-semibold hover:bg-gray-400 transition">
+                    ❌ Отмена
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для просмотра QR-кода -->
+    <div id="qrViewModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 modal-overlay">
+        <div class="bg-white rounded-xl p-6 max-w-md w-full mx-4 shadow-2xl">
+            <h3 id="qrViewTitle" class="text-xl font-bold mb-4 text-center">QR-код</h3>
+            <div id="qrViewCode" class="flex justify-center mb-4"></div>
+            <button id="closeQrModal" class="w-full bg-gray-500 text-white py-2 rounded-lg font-semibold hover:bg-gray-600 transition">
+                Закрыть
+            </button>
+        </div>
+    </div>
+
+    <!-- Модальное окно для просмотра QR-кода -->
+    <div id="qrViewModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 modal-overlay">
+        <div class="bg-white rounded-xl p-6 max-w-md w-full mx-4 shadow-2xl">
+            <h3 id="qrViewTitle" class="text-xl font-bold mb-4 text-center">QR-код</h3>
+            <div id="qrViewCode" class="flex justify-center mb-4"></div>
+            <div class="flex gap-2">
+                <button id="closeQrModal" class="flex-1 bg-gray-500 text-white py-2 rounded-lg font-semibold hover:bg-gray-600 transition">
+                    Закрыть
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

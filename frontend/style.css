@@ -1,0 +1,404 @@
+/* UV-ТЕМА — фиолетово-ультрафиолетовая */
+* {
+    transition: all 0.2s ease;
+}
+
+html, body {
+    background: #0a0a1a !important;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+body {
+    background: linear-gradient(180deg, #0a0a1a 0%, #0a0a1a 60%, #1a0a3a 90%, #2a0a5a 100%) !important;
+    color: #e2d9ff;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* ========== УБИРАЕМ ПОЛОСЫ ПРОКРУТКИ ========== */
+#itemsList {
+    max-height: none;
+    overflow-y: visible;
+}
+
+    #itemsList::-webkit-scrollbar {
+        display: none;
+    }
+
+.max-h-96 {
+    max-height: none !important;
+    overflow-y: visible !important;
+}
+
+/* ========== ОСНОВНЫЕ АНИМАЦИИ ========== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.container {
+    animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.panel .bg-white {
+    animation: fadeInUp 0.4s ease-out;
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+#itemsList .border.rounded-lg {
+    animation: cardAppear 0.4s ease-out;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(136, 94, 255, 0.7);
+        transform: scale(1);
+    }
+
+    50% {
+        box-shadow: 0 0 0 15px rgba(136, 94, 255, 0);
+        transform: scale(1.02);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(136, 94, 255, 0);
+        transform: scale(1);
+    }
+}
+
+#uvCodeDisplay {
+    background: #0e0922;
+    border: 1px solid #9b6eff;
+    color: #f0e6ff;
+    text-shadow: 0 0 4px #b77eff;
+    animation: pulse 2s infinite;
+}
+
+@keyframes modalPop {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+#uvModal > div,
+#qrViewModal > div,
+#historyModal > div {
+    background: rgba(20, 12, 45, 0.95);
+    border: 1px solid #885eff;
+    box-shadow: 0 0 20px rgba(120, 50, 220, 0.4);
+    animation: modalPop 0.3s ease-out;
+}
+
+.toast {
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translate(-50%, -100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translate(-50%, 0);
+        opacity: 1;
+    }
+}
+
+/* Стили вкладок */
+.tab-btn {
+    background: transparent;
+    color: #bbaaff;
+    transition: all 0.3s ease;
+}
+
+    .tab-btn:hover {
+        color: #e2d6ff;
+    }
+
+    .tab-btn.text-blue-600 {
+        color: #c5abff !important;
+    }
+
+/* ========== АККОРДЕОН ДЛЯ РУЧНОГО ВВОДА ========== */
+.accordion-content {
+    overflow: hidden;
+    transition: all 0.3s ease-in-out;
+    max-height: 0;
+    opacity: 0;
+    padding: 0;
+}
+
+    .accordion-content.show {
+        max-height: 200px;
+        opacity: 1;
+    }
+
+/* ========== СТИЛИ КАРТОЧЕК ========== */
+.bg-white,
+.bg-gray-50,
+.bg-gray-100 {
+    background: rgba(25, 15, 55, 0.7) !important;
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(130, 70, 220, 0.3);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), 0 0 8px rgba(100, 50, 200, 0.2);
+}
+
+/* Текст */
+.text-gray-500,
+.text-gray-600,
+.text-gray-400,
+.text-gray-700 {
+    color: #c4bbff !important;
+}
+
+.text-gray-800 {
+    color: #ede5ff !important;
+}
+
+/* Акцентные цвета */
+.text-blue-600 {
+    color: #8b6bff !important;
+}
+
+.text-green-600 {
+    color: #5effbc !important;
+}
+
+.text-red-500,
+.text-red-600 {
+    color: #ff7b7b !important;
+}
+
+/* ========== КНОПКИ ========== */
+button {
+    transition: all 0.2s ease;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Кнопка Добавить */
+.bg-gradient-to-r.from-blue-600.to-blue-700 {
+    background: linear-gradient(95deg, #6a3bc0, #9b59b6) !important;
+    box-shadow: 0 2px 12px rgba(130, 50, 220, 0.4);
+}
+
+    .bg-gradient-to-r.from-blue-600.to-blue-700:hover {
+        background: linear-gradient(95deg, #7d4cd6, #b86bdf) !important;
+        transform: translateY(-2px);
+    }
+
+/* Кнопки в карточках */
+.bg-purple-500 {
+    background: #5a3bc0 !important;
+}
+
+    .bg-purple-500:hover {
+        background: #7259d6 !important;
+        transform: translateY(-2px);
+    }
+
+.bg-green-500 {
+    background: #2c6e4a !important;
+}
+
+    .bg-green-500:hover {
+        background: #3e8f60 !important;
+        transform: translateY(-2px);
+    }
+
+.bg-gray-500 {
+    background: #3a2d5e !important;
+}
+
+    .bg-gray-500:hover {
+        background: #5542a0 !important;
+        transform: translateY(-2px);
+    }
+
+.bg-red-500 {
+    background: #6a2e3a !important;
+}
+
+    .bg-red-500:hover {
+        background: #8e4555 !important;
+        transform: translateY(-2px);
+    }
+
+/* ========== МОДАЛЬНЫЕ ОКНА ========== */
+.modal-overlay {
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+}
+
+/* Поля ввода */
+input, textarea, select, details summary {
+    background: #110c26 !important;
+    border: 1px solid #4a3a7a !important;
+    color: #ede5ff !important;
+    transition: all 0.3s ease;
+}
+
+    input:focus, textarea:focus {
+        border-color: #aa88ff !important;
+        box-shadow: 0 0 12px #885eff !important;
+        outline: none;
+        transform: scale(1.01);
+    }
+
+/* Кнопки в модалках */
+#uvConfirmBtn {
+    background: #3c2b6a !important;
+    border: 1px solid #8b6eff;
+}
+
+    #uvConfirmBtn:hover {
+        background: #5a42a0 !important;
+        transform: translateY(-2px);
+    }
+
+#uvRegenerateBtn {
+    background: #2a3c6a !important;
+}
+
+    #uvRegenerateBtn:hover {
+        background: #3c5880 !important;
+        transform: translateY(-2px);
+    }
+
+#uvCancelBtn, #closeQrModal, #closeHistoryModal {
+    background: #2a1f4a !important;
+}
+
+    #uvCancelBtn:hover, #closeQrModal:hover, #closeHistoryModal:hover {
+        background: #4a2e7a !important;
+        transform: translateY(-2px);
+    }
+
+details summary {
+    color: #bbaaff;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+    details summary:hover {
+        color: #e2d6ff;
+    }
+
+    details summary::-webkit-details-marker {
+        display: none;
+    }
+
+button:active {
+    transform: scale(0.97);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+@keyframes gentleScroll {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#qrResult:not(.hidden) {
+    animation: gentleScroll 0.6s ease-out;
+}
+
+#uvModal:not(.hidden) > div {
+    animation: modalPop 0.3s ease-out, gentleScroll 0.4s ease-out;
+}
+
+/* Увеличение элементов интерфейса */
+h1 {
+    font-size: 2.5rem !important;
+}
+
+.tab-btn {
+    font-size: 1.1rem !important;
+    padding: 12px 0 !important;
+}
+
+#saveItemBtn, #manualSearchBtn {
+    padding: 12px !important;
+    font-size: 1rem !important;
+}
+
+#itemName, #manualQrInput {
+    padding: 12px !important;
+    font-size: 1rem !important;
+}
+
+.bg-white.rounded-xl {
+    padding: 24px !important;
+}
+
+.text-gray-500, .text-gray-600, .text-gray-400, .text-gray-700 {
+    font-size: 0.95rem !important;
+}
+
+#itemsList .border.rounded-lg {
+    padding: 16px !important;
+    margin-bottom: 12px !important;
+}
+
+#itemsList .font-bold {
+    font-size: 1.1rem !important;
+}
